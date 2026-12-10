@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时日志（含本机路径，不入库）
+scripts/update_log.txt
+
+# 签名密钥 / 构建产物 —— 绝不入库
+*.keystore
+*.jks
+*.pem
+*.p12
+apkbuild/
+*.apk
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
