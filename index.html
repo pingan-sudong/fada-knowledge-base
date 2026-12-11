@@ -2,8 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>法答网精选答问知识库</title>
+<!-- PWA: 可添加到手机主屏幕，像原生 App 一样全屏使用（iOS/安卓/鸿蒙通用） -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1b3a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="法答网">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{
   --navy:#1b3a5c; --navy-2:#24496f; --gold:#c9a227; --gold-soft:#f5ecd2;
@@ -266,6 +273,13 @@ mark{background:#fff2a8;color:inherit;padding:0 2px;border-radius:2px;}
 
   render();
 })();
+
+// PWA：注册 Service Worker 实现离线缓存（仅 HTTPS 或 localhost 生效）
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
